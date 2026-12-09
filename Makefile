@@ -418,13 +418,19 @@ rebuild:
 	$(Q)$(MAKE) --no-print-directory all BUILD=$(BUILD)
 
 format:
+ifneq ($(strip $(FORMAT_FILES)),)
 	$(Q)$(CLANG_FORMAT) -i $(FORMAT_FILES)
+endif
 
 format-check:
+ifneq ($(strip $(FORMAT_FILES)),)
 	$(Q)$(CLANG_FORMAT) --dry-run --Werror $(FORMAT_FILES)
+endif
 
 tidy:
-	$(Q)$(CLANG_TIDY) -p . --quiet $(ALL_SOURCES)
+ifneq ($(strip $(ALL_SOURCES)),)
+	$(Q)$(CLANG_TIDY) -p . --quiet $(if $(filter 1,$(WERROR)),"--warnings-as-errors=*") $(ALL_SOURCES)
+endif
 
 info:
 	$(info Project        : $(PROJECT) $(VERSION), $(PROJECT_TYPE), $(BUILD))
@@ -450,6 +456,7 @@ help:
 	$(info )
 	$(info Targets:)
 	$(info $(space) all            Build the project - default target, debug mode)
+	$(info $(space) debug          Debug build (useful when BUILD=release is set in config.mk))
 	$(info $(space) release        Optimized build; combine with other goals: make release run)
 	$(info $(space) run            Build and run the program; pass arguments with ARGS="a b")
 	$(info $(space) test           Build and run every $(TEST_DIR)/test_NAME.c)
@@ -461,7 +468,7 @@ help:
 	$(info $(space) info           Show the detected configuration and libraries)
 	$(info )
 	$(info Variables:)
-	$(info $(space) BUILD=debug|release   V=1 (verbose)   WERROR=1   SANITIZE=address,undefined)
+	$(info $(space) BUILD=debug|release   CC=clang   V=1 (verbose)   WERROR=1   SANITIZE=address,undefined)
 	$(info )
 	$(info Project settings live in config.mk; drop headers in $(INC_DIR)/, libs in $(LIB_DIR)/, DLLs in $(BIN_DIR)/.)
 	@cd .

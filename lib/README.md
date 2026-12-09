@@ -39,6 +39,11 @@ The build system recognizes the following file extensions across platforms:
 3. **Automatic Runtime Copying**:
    - If you drop shared libraries (`.dll`, `.so`, `.dylib`) directly into `lib/`, the build system detects them as runtime dependencies and automatically copies them to `build/<mode>/bin/` alongside your executable. (You can also place runtime libraries directly into `bin/`).
 
+4. **Formatting Opt-Out (`lib/.clang-format`)**:
+   - `lib/.clang-format` sets `DisableFormat: true` so `clang-format` never reformats third-party headers or source files placed inside `lib/`.
+
+> **Architecture & ABI Note**: Precompiled libraries in `lib/` are OS-, architecture-, and ABI-specific (e.g., Windows UCRT64 `x86_64` vs. Linux `x86_64` vs. macOS `arm64`). For cross-platform projects, prefer `PKG_CONFIG_PACKAGES` or compile third-party dependencies from source.
+
 ---
 
 ## Configuration Options in `config.mk`
@@ -83,4 +88,5 @@ Look for the `Library dirs:` and `Auto-linked:` lines in the output.
   ```gitignore
   # lib/*
   # !lib/README.md
+  # !lib/.clang-format
   ```

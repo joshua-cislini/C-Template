@@ -45,7 +45,7 @@ Ensure each header includes everything it needs for its own types, constants, an
 ```c
 #include <stddef.h>  /* size_t */
 #include <stdint.h>  /* uint32_t, int64_t */
-#include <stdbool.h> /* bool */
+#include <stdbool.h> /* bool (built-in in C23; needed for C99-C17) */
 ```
 A consumer should never have to manually `#include <stddef.h>` before including your header.
 

@@ -12,7 +12,7 @@ make test
 ## How It Works
 
 1. **Automated Test Suite Discovery**:
-   - Every file matching `tests/test_*.c` (e.g., `test_greeting.c`, `test_parser.c`) is automatically recognized as an independent test suite.
+   - Every file matching `tests/test_*.c` directly inside `tests/` (not in nested subdirectories) is automatically recognized as an independent test suite.
    - Each test file is compiled into its own isolated executable:
      ```text
      build/<mode>/bin/test_<name>[.exe]
@@ -23,7 +23,7 @@ make test
    - This ensures each test suite can define its own `int main(void)` without symbol collision.
 
 3. **Test Support / Helper Files**:
-   - Any `.c` file inside `tests/` that does **not** match `test_*.c` (for example, `tests/mock_server.c` or `tests/fixtures.c`) is treated as shared test support code.
+   - Any `.c` file inside `tests/` (including nested subdirectories) that does **not** match `test_*.c` (for example, `tests/mock_server.c` or `tests/fixtures.c`) is treated as shared test support code.
    - Support code is compiled into object files and automatically linked into **every** test executable.
 
 4. **Runtime Library Access**:
@@ -31,7 +31,7 @@ make test
    - Tests execute with complete access to dynamic dependencies without special environment variables.
 
 5. **Execution and Exit Codes**:
-   - `make test` runs each test executable in sequence.
+   - `make test` runs the test executables (in parallel by default on GNU Make >= 4.0, or use `make -j1 test` for sequential output).
    - If any test assertion fails, the test binary returns a non-zero exit code (`1`), which causes `make test` to fail immediately and trigger an error in CI.
 
 ---

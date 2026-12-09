@@ -21,11 +21,13 @@
  * @endcode
  *
  * Swap it for Unity, cmocka, greatest, ... if you need more.
+ * Note: the static counters below belong in a test suite's main .c file.
  */
 #ifndef TEST_FRAMEWORK_H
 #define TEST_FRAMEWORK_H
 
 #include <stdio.h>
+#include <string.h>
 
 static int tf_checks_run;
 static int tf_checks_failed;

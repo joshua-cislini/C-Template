@@ -2,6 +2,7 @@
 # Build output
 # =============================================================================
 build/
+build-*/
 *.o
 *.obj
 *.d
@@ -56,5 +57,6 @@ $RECYCLE.BIN/
 # Uncomment to keep lib/ and bin/ out of version control (teammates then have to download the libraries themselves):
 # lib/*
 # !lib/README.md
+# !lib/.clang-format
 # bin/*
 # !bin/README.md

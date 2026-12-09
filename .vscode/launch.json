@@ -1,6 +1,8 @@
 {
 	// F5 builds (task "Build") and debugs build/debug/bin/<PROJECT>.
-	// By default, PROJECT is the folder name (or set explicitly in config.mk).
+	// By default, PROJECT is the folder name (with spaces replaced by '_').
+	// If you override PROJECT in config.mk or your folder name has spaces,
+	// update "program" below to match.
 	"version": "0.2.0",
 	"configurations": [
 		{

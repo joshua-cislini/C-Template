@@ -42,7 +42,9 @@ This directory is designed for runtime dynamic libraries required by your applic
 | `lib/` | **Link-Time Libraries** | Passed to the linker (`-L`, `-l`, `AUTO_LINK`); shared objects are also copied to `build/.../bin/`. | `libSDL2.a`, `SDL2.lib`, `libSDL2.dll.a`, `libfoo.so` |
 
 > [!TIP]
-> If you have a Windows library package containing both a link-time import library (e.g. `SDL2.dll.a` or `SDL2.lib`) and a runtime dynamic link library (`SDL2.dll`), place the `.dll.a`/`.lib` into `lib/` and the `.dll` into `bin/`.
+> If you have a Windows library package containing both a link-time import library (e.g. `SDL2.dll.a` or `SDL2.lib`) and a runtime dynamic link library (`SDL2.dll`), place the `.dll.a`/`.lib` into `lib/` and the `.dll` into `bin/`. Avoid placing the exact same filename in both `bin/` and `lib/`.
+>
+> Runtime binaries in `bin/` are OS- and CPU-architecture-specific; if your project builds on multiple platforms, use `PKG_CONFIG_PACKAGES` or ship platform-matched binaries per target.
 
 ---
 

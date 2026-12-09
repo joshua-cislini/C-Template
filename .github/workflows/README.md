@@ -75,6 +75,14 @@ Runs on `ubuntu-latest`:
 
 ---
 
+## Why Both Unix and Windows Jobs Exist (and Portability Limits)
+
+- **Why Unix and Windows are separate jobs**: `ubuntu-latest` (`x86_64`) and `macos-latest` (`arm64`) share a POSIX shell and preinstalled compilers, so they run together in the `unix` matrix. `windows-latest` (`x86_64`) requires `msys2/setup-msys2@v2` and `mingw32-make` (UCRT64) to exercise Windows toolchain flags, `.exe`/`.dll` rules, and the Win32 `Makefile` paths.
+- **This is a verification check, not automatic compatibility**: CI checks that your C source compiles and passes tests across Linux, macOS, and Windows (catching libc differences, 64-bit `long` LP64 vs. LLP64 issues, and missing headers). Compiled binaries are **never** portable across OSes or CPU architectures—each target requires its own native or cross-compiled build (`CC=<triple>-gcc PLATFORM=...`).
+- **Single-OS projects**: If your project intentionally uses OS-specific APIs (e.g., Win32 only or Linux `epoll` only), remove the unused job(s) from [`ci.yml`](ci.yml).
+
+---
+
 ## How to Reproduce CI Steps Locally
 
 Before pushing changes to GitHub, you can run the exact same checks locally:

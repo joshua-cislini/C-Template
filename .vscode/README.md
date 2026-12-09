@@ -66,7 +66,7 @@ All compilation tasks use the `$gcc` problem matcher so errors and warnings appe
 
 ### 3. `launch.json` — Interactive Debugging
 
-Pressing **F5** automatically runs the `Build` task and attaches the debugger to `build/debug/bin/<PROJECT>[.exe]`.
+Pressing **F5** automatically runs the `Build` task and attaches the debugger to `build/debug/bin/<PROJECT>[.exe]`. By default, `launch.json` uses `${workspaceFolderBasename}` to match `PROJECT`'s default; if you set a custom `PROJECT` in `config.mk` or if your workspace folder name contains spaces (which the `Makefile` converts to underscores), update `"program"` in `launch.json` to match.
 
 #### Configurations Provided:
 

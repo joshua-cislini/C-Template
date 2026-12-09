@@ -10,6 +10,10 @@
 
 #include <stddef.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @brief Writes "Hello, <name>!" into @p buffer.
  *
@@ -20,5 +24,9 @@
  *         the output was truncated), or -1 if @p buffer is NULL.
  */
 int greeting_format(char *buffer, size_t size, const char *name);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GREETING_H */
